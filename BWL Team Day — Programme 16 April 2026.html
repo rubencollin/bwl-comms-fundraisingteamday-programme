@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Moment to Weave Together — 16 April 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
+
+:root {
+  --green:        #1a3a2a;
+  --green-mid:    #2d5a3d;
+  --green-accent: #4a7c59;
+  --green-light:  #7daa8a;
+  --green-pale:   #dcf0e3;
+  --cream:        #f5f2ec;
+  --cream-dark:   #ede8df;
+  --orange:       #c9622a;
+  --sand:         #d4c9b0;
+  --text:         #1c1c1c;
+  --text-mid:     #4b5563;
+  --text-light:   #9ca3af;
+  --border:       #e2ddd5;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  padding: 48px 24px 80px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.page { max-width: 800px; margin: 0 auto; }
+
+/* ── HEADER ── */
+.header { text-align: center; margin-bottom: 52px; }
+
+.date-badge {
+  display: inline-block;
+  background: var(--green); color: rgba(255,255,255,.7);
+  font-size: 10.5px; font-weight: 600;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  padding: 6px 18px; border-radius: 20px; margin-bottom: 22px;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 46px; font-weight: 700;
+  color: var(--green); line-height: 1.1; margin-bottom: 10px;
+}
+h1 em { font-style: italic; font-weight: 400; color: var(--green-accent); }
+
+.meta { font-size: 14px; color: var(--text-mid); margin-bottom: 24px; }
+
+.team-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--text-light); margin-bottom: 8px;
+}
+.team-row {
+  display: flex; flex-wrap: wrap; gap: 7px;
+  justify-content: center; margin-bottom: 8px;
+}
+.chip {
+  border-radius: 20px; padding: 4px 13px;
+  font-size: 12px; font-weight: 500; border: 1.5px solid;
+}
+.chip-comms  { background:#eff6ff; border-color:#bfdbfe; color:#1e40af; }
+.chip-fund   { background:#f0fdf4; border-color:#86efac; color:#166534; }
+.chip-delta  { background:#fefce8; border-color:#fde68a; color:#92400e; }
+.chip-multi  { background:#faf5ff; border-color:#d8b4fe; color:#6b21a8; }
+
+.resources {
+  display: flex; gap: 10px; justify-content: center;
+  margin-top: 20px; flex-wrap: wrap;
+}
+.res-pill {
+  background: var(--cream-dark); border: 1px solid var(--border);
+  border-radius: 10px; padding: 6px 14px;
+  font-size: 12px; color: var(--text-mid);
+  display: flex; align-items: center; gap: 6px;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--sand), transparent);
+  margin: 36px 0;
+}
+
+/* ── SECTION LABEL ── */
+.section-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--text-light);
+  margin: 32px 0 16px 118px;
+}
+
+/* ── TIMELINE ── */
+.block { display: flex; gap: 18px; margin-bottom: 14px; }
+
+.time-col { flex: 0 0 88px; text-align: right; padding-top: 20px; }
+.time-text { font-size: 12px; font-weight: 700; color: var(--text-mid); white-space: nowrap; }
+.dur       { font-size: 10px; color: var(--text-light); margin-top: 2px; }
+
+.connector {
+  flex: 0 0 22px; display: flex;
+  flex-direction: column; align-items: center; padding-top: 24px;
+}
+.dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  border: 2px solid var(--green-accent); background: var(--cream);
+  flex-shrink: 0; z-index: 1;
+}
+.dot-faint { border-color: var(--text-light); }
+.line { width: 2px; flex: 1; background: var(--border); margin-top: 4px; }
+.block:last-child .line { display: none; }
+
+/* ── CARDS ── */
+.card {
+  flex: 1; background: #fff;
+  border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px 24px; box-shadow: 0 1px 4px rgba(0,0,0,.04);
+}
+.card.outdoors { background: linear-gradient(135deg,#f0fdf4,#e8f5ee); border-color:#bbf7d0; }
+.card.transit  { background: var(--cream-dark); border-color: var(--border); }
+.card.lunch    { background: linear-gradient(135deg,#fffbeb,#fef9c3); border-color:#fde68a; }
+.card.strategy { background: linear-gradient(135deg,#fff7ed,#ffedd5); border-color:#fed7aa; }
+.card.closing  { background: linear-gradient(135deg,#fdf4ff,#f3e8ff); border-color:#d8b4fe; }
+.card.ideation { background: linear-gradient(135deg,#eff6ff,#dbeafe); border-color:#bfdbfe; }
+
+.card-head { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+.icon { font-size: 22px; flex-shrink: 0; line-height: 1; margin-top: 1px; }
+.card-title { font-size: 16px; font-weight: 700; color: var(--text); line-height: 1.25; }
+.card-sub {
+  font-size: 11px; font-weight: 600; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--text-light); margin-top: 3px;
+}
+
+.card-body { font-size: 13.5px; color: var(--text-mid); line-height: 1.7; padding-left: 34px; }
+.card-body p { margin-bottom: 6px; }
+.card-body p:last-child { margin-bottom: 0; }
+
+.tag-row { padding-left: 34px; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 12px; }
+.tg  { background:#f0fdf4; color:#166534; }
+.tb  { background:#eff6ff; color:#1e40af; }
+.ty  { background:#fefce8; color:#854d0e; }
+.tp  { background:#fdf4ff; color:#7e22ce; }
+.to  { background:#fff7ed; color:#9a3412; }
+.ts  { background:#ecfdf5; color:#065f46; }
+
+/* ── IDEATION SPLIT ── */
+.ideation-split {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-top: 12px; padding-left: 34px;
+}
+.ic { border-radius: 10px; padding: 14px 16px; border: 1px solid var(--border); }
+.ic.funders { background:#fffbeb; border-color:#fde68a; }
+.ic.weavers { background:#f0fdf4; border-color:#86efac; }
+.ic-title {
+  font-size: 11px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.ic.funders .ic-title { color:#92400e; }
+.ic.weavers .ic-title { color:#166534; }
+.ic ul { padding-left: 14px; }
+.ic li { font-size: 12.5px; color: var(--text-mid); line-height: 1.55; margin-bottom: 4px; }
+
+/* ── WALK PAIRS ── */
+.walk-pairs {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; margin-top: 12px; padding-left: 34px;
+}
+.wp {
+  background: rgba(255,255,255,.75); border: 1px solid var(--border);
+  border-left: 3px solid var(--green-accent);
+  border-radius: 10px; padding: 12px 14px;
+}
+.wp-theme {
+  font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--green-accent); margin-bottom: 4px;
+}
+.wp-q { font-size: 12.5px; color: var(--text); line-height: 1.5; font-style: italic; }
+
+.delta-callout {
+  background: var(--green); color: #fff; border-radius: 12px;
+  padding: 14px 18px; margin-top: 12px; margin-left: 34px;
+  font-size: 12.5px; line-height: 1.65;
+}
+.delta-callout strong { color: #a8d5b5; }
+
+/* ── MAP·NEED·SHIFT ── */
+.mns-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; margin-top: 14px; padding-left: 34px;
+}
+.mns-card {
+  border-radius: 12px; padding: 16px 18px; border: 1px solid var(--border);
+}
+.mns-card.map    { background:#eff6ff; border-color:#bfdbfe; }
+.mns-card.need   { background:#f0fdf4; border-color:#86efac; }
+.mns-card.gap    { background:#fefce8; border-color:#fde68a; }
+.mns-card.shift  { background:#fff7ed; border-color:#fed7aa; }
+.mns-card.ritual { background:#fdf4ff; border-color:#d8b4fe; }
+.mns-title {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.2px;
+  text-transform: uppercase; margin-bottom: 6px;
+}
+.mns-card.map    .mns-title { color:#1e40af; }
+.mns-card.need   .mns-title { color:#166534; }
+.mns-card.gap    .mns-title { color:#854d0e; }
+.mns-card.shift  .mns-title { color:#9a3412; }
+.mns-card.ritual .mns-title { color:#6b21a8; }
+.mns-dur {
+  font-size: 10px; font-weight: 600; color: var(--text-light);
+  margin-bottom: 8px; letter-spacing: .5px;
+}
+.mns-body { font-size: 12.5px; color: var(--text-mid); line-height: 1.6; }
+.mns-body p { margin-bottom: 5px; }
+
+.shift-quad {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 6px; margin-top: 8px;
+}
+.sq {
+  border-radius: 7px; padding: 8px 10px;
+  font-size: 11.5px; font-weight: 600; text-align: center;
+  border: 1px solid var(--border);
+}
+.sq.keep    { background:#f0fdf4; color:#166534; }
+.sq.amplify { background:#fff7ed; color:#9a3412; }
+.sq.simplify{ background:#eff6ff; color:#1e40af; }
+.sq.stop    { background:#fef2f2; color:#b91c1c; }
+
+/* ── CLOSING ROUNDS ── */
+.closing-rounds { margin-top: 12px; padding-left: 34px; display: flex; flex-direction: column; gap: 8px; }
+.c-round {
+  background: rgba(255,255,255,.8); border: 1px solid #e9d5ff;
+  border-radius: 10px; padding: 12px 16px;
+}
+.c-round-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: #7e22ce; margin-bottom: 4px;
+}
+.c-round p { font-size: 13px; color: var(--text-mid); line-height: 1.55; }
+.c-round em { font-style: italic; color: var(--text); }
+
+/* ── FOOTER ── */
+.footer-bar {
+  margin-top: 52px; padding: 24px 28px;
+  background: var(--green); border-radius: 16px; color: #fff;
+}
+.footer-bar h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; margin-bottom: 14px; font-weight: 600;
+}
+.footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.footer-item h4 {
+  font-size: 10px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; color: #86efac; margin-bottom: 5px;
+}
+.footer-item p { font-size: 12.5px; color: rgba(255,255,255,.7); line-height: 1.6; }
+
+@media print {
+  body { background: white; padding: 24px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ══ HEADER ══ -->
+<div class="header">
+  <div class="date-badge">Thursday, 16 April 2026 · Utrecht</div>
+  <h1>A Moment to <em>Weave Together</em></h1>
+  <p class="meta">10:00 — 15:00 &nbsp;·&nbsp; Utrecht</p>
+
+  <div style="margin-bottom:8px">
+    <div class="team-label">Participants</div>
+    <div class="team-row">
+      <span class="chip chip-multi">Karin <small style="opacity:.6">Comms · Fundraising</small></span>
+      <span class="chip chip-multi">Ruben <small style="opacity:.6">Comms · Fundraising</small></span>
+      <span class="chip chip-comms">Kim <small style="opacity:.6">Comms</small></span>
+      <span class="chip chip-multi">Madeleine <small style="opacity:.6">Comms · Delta Weaving</small></span>
+    </div>
+    <div class="team-row">
+      <span class="chip chip-fund">Noa <small style="opacity:.6">Fundraising</small></span>
+      <span class="chip chip-fund">Merijn <small style="opacity:.6">Fundraising</small></span>
+      <span class="chip chip-multi">Natasha <small style="opacity:.6">Fundraising · Delta Weaving</small></span>
+      <span class="chip chip-delta">Deborah <small style="opacity:.6">Delta Weaving</small></span>
+    </div>
+  </div>
+
+  <div class="resources">
+    <div class="res-pill">🖥 Large monitor</div>
+    <div class="res-pill">🖊 Chalkboard &amp; chalk</div>
+    <div class="res-pill">📌 Sticky notes</div>
+    <div class="res-pill">🔵 Dot stickers</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ MORNING ══ -->
+<div class="section-label">🌿 Morning · Karin's</div>
+
+<!-- 10:00 -->
+<div class="block">
+  <div class="time-col"><div class="time-text">10:00</div><div class="dur">30 min</div></div>
+  <div class="connector"><div class="dot"></div><div class="line"></div></div>
+  <div style="flex:1"><div class="card">
+    <div class="card-head">
+      <span class="icon">☕</span>
+      <div><div class="card-title">Meet &amp; Greet</div><div class="card-sub">Arrival · Coffee · Warm-up</div></div>
+    </div>
+    <div class="card-body">
+      <p>Settle in over coffee and tea. A single question sits on the table — write your answer on a sticky note before sitting down:</p>
+      <p><em>"What's one thing about our work lately that surprised or energised you?"</em></p>
+    </div>
+    <div class="tag-row"><span class="tag tg">Informal</span><span class="tag tb">Arrival</span></div>
+  </div></div>
+</div>
+
+<!-- 10:30 -->
+<div class="block">
+  <div class="time-col"><div class="time-text">10:30</div><div class="dur">30 min</div></div>
+  <div class="connector"><div class="dot"></div><div class="line"></div></div>
+  <div style="flex:1"><div class="card ideation">
+    <div class="card-head">
+      <span class="icon">🔗</span>
+      <div><div class="card-title">Notion + Website Integration</div><div class="card-sub">Navigation walkthrough · Get Involved ideation</div></div>
+    </div>
+    <div class="card-body">
+      <p><strong>10 min — Navigation walkthrough</strong> on the monitor: a tour of the new website structure, focusing on how the site connects to Notion and what the visitor experience will feel like end-to-end.</p>
+      <p><strong>15 min — Get Involved: two groups.</strong> The <em>Get Involved</em> section speaks to two very different audiences. Split into two groups and explore your assigned page — one question each:</p>
+    </div>
+    <div class="ideation-split">
+      <div class="ic funders">
+        <div class="ic-title">💛 For Funders</div>
+        <ul>
+          <li>If a funder lands here with 60 seconds — what three things must they see?</li>
+          <li>What proof points build genuine confidence?</li>
+          <li>What's missing from how we currently speak to funders?</li>
+          <li>Invest, partner, or discover — which call to action feels most natural?</li>
+        </ul>
+      </div>
+      <div class="ic weavers">
+        <div class="ic-title">🌿 For Weavers</div>
+        <ul>
+          <li>How do you know if you <em>are</em> a weaver? What's the self-selection signal?</li>
+          <li>What does an aspiring weaver most need to feel welcomed?</li>
+          <li>What's the most important resource a new weaver needs first?</li>
+          <li>How does the Bootcamp fit into the broader weaver journey?</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card-body" style="margin-top:10px">
+      <p><strong>5 min — Share back.</strong> Each group shares their top three findings. Key points go on the chalkboard.</p>
+    </div>
+    <div class="tag-row">
+      <span class="tag tb">Website</span><span class="tag tg">Notion</span>
+      <span class="tag tp">Ideation</span><span class="tag ty">Get Involved</span>
+    </div>
+  </div></div>
+</div>
+
+<!-- 11:00 -->
+<div class="block">
+  <div class="time-col"><div class="time-text">11:00</div><div class="dur">30 min</div></div>
+  <div class="connector"><div class="dot"></div><div class="line"></div></div>
+  <div style="flex:1"><div class="card">
+    <div class="card-head">
+      <span class="icon">📊</span>
+      <div><div class="card-title">BWL Collective Survey — December 2025</div><div class="card-sub">Findings · The Brand Delta</div></div>
+    </div>
+    <div class="card-body">
+      <p><strong>20 min — Findings walkthrough</strong> on the monitor: how the 33 respondents described their personal values, how BWL feels today, and — most importantly — where the gap lies between the current experience of BWL and what the collective believes it could be.</p>
+      <p><strong>10 min — First reactions.</strong> Two quick questions before the discussion goes deep:</p>
+      <p><em>"What confirms something you already knew?"</em> &nbsp;·&nbsp; <em>"What surprises you?"</em></p>
+      <p>Sit with what you hear. The walk is where we take it further.</p>
+    </div>
+    <div class="tag-row">
+      <span class="tag tg">Data</span><span class="tag ty">Insights</span><span class="tag tb">Whole group</span>
+    </div>
+  </div></div>
+</div>
+
+<!-- ══ ON THE MOVE ══ -->
+<div class="section-label">🚶 On the move · Lounge → Castellum</div>
+
+<!-- 11:30 -->
+<div class="block">
+  <div class="time-col"><div class="time-text">11:30</div><div class="dur">30 min</div></div>
+  <div class="connector"><div class="dot"></div><div class="line"></div></div>
+  <div style="flex:1"><div class="card outdoors">
+    <div class="card-head">
+      <span class="icon">🌳</span>
+      <div><div class="card-title">Walk to Castellum</div><div class="card-sub">Delta pairs conversation · On the way to lunch</div></div>
+    </div>
+    <div class="card-body">
+      <p>The walk to Castellum doubles as our culture conversation. Pair up — your pair has one question from the brand delta to explore. Come back with <strong>one concrete ritual or habit</strong> you'd propose. We'll pitch them at the start of the afternoon.</p>
+    </div>
+    <div class="walk-pairs">
+      <div class="wp">
+        <div class="wp-theme">📐 Structure &amp; Rhythm</div>
+        <div class="wp-q">"What one recurring ritual would make BWL more consistent and reliable — for the people inside it and outside it?"</div>
+      </div>
+      <div class="wp">
+        <div class="wp-theme">🎓 Visible Capability</div>
+        <div class="wp-q">"How do we make the talent and expertise in this collective more visible — to each other and to the world?"</div>
+      </div>
+      <div class="wp">
+        <div class="wp-theme">🎨 Beauty &amp; Quality</div>
+        <div class="wp-q">"What would it look like if everything BWL put into the world had a noticeably higher aesthetic quality?"</div>
+      </div>
+      <div class="wp">
+        <div class="wp-theme">⚓ Vision to Action</div>
+        <div class="wp-q">"What one habit could help us move faster from bold idea to something people can actually touch, feel, or act on?"</div>
+      </div>
+    </div>
+    <div class="delta-callout">
+      <strong>Why these four?</strong> The December survey showed the collective wants BWL to grow in four areas: more structure (+24 points), more visible capability (+15), more beauty (+12), and more grounded action (idealism −15, independence −18). Not critiques — invitations.
+    </div>
+    <div class="tag-row">
+      <span class="tag tg">Active</span><span class="tag ts">Survey-informed</span>
+      <span class="tag tp">Culture</span><span class="tag tb">Pairs</span>
+    </div>
+  </div></div>
+</div>
+
+<!-- ══ MIDDAY ══ -->
+<div class="section-label">🍽 Midday · Castellum</div>
+
+<!-- 12:00 -->
+<div class="block">
+  <div class="time-col"><div class="time-text">12:00</div><div class="dur">75 min</div></div>
+  <div class="connector"><div class="dot"></div><div class="line"></div></div>
+  <div style="flex:1"><div class="card lunch">
+    <div class="card-head">
+      <span class="icon">🥗</span>
+      <div><div class="card-title">Lunch Together</div><div class="card-sub">Castellum · Rest · Recharge</div></div>
+    </div>
+    <div class="card-body">
+      <p>A proper, unhurried lunch. No agenda, no laptops. Let the morning settle.</p>
+    </div>
+    <div class="tag-row"><span class="tag ty">Rest</span><span class="tag to">Informal</span></div>
+  </div></div>
+</div>
+
+<!-- ══ ON THE MOVE BACK ══ -->
+<div class="section-label">🚶 On the move · Castellum → Lounge</div>
+
+<!-- 13:15 -->
+<div class="block">
+  <div class="time-col"><div class="time-text">13:15</div><div class="dur">20 min</div></div>
+  <div class="connector"><div class="dot dot-faint"></div><div class="line"></div></div>
+  <div style="flex:1"><div class="card transit">
+    <div class="card-head">
+      <span class="icon">🌿</span>
+      <div><div class="card-title" style="font-size:15px;font-weight:500;color:var(--text-mid)">Walk Back to Karin's</div></div>
+    </div>
+    <div class="card-body">
+      <p>20 minutes on foot, no agenda. A chance to decompress after a full morning before the afternoon session.</p>
+    </div>
+  </div></div>
+</div>
+
+<!-- ══ AFTERNOON ══ -->
+<div class="section-label">☀️ Afternoon · Karin's</div>
+
+<!-- 13:35 -->
+<div class="block">
+  <div class="time-col"><div class="time-text">13:35</div><div class="dur">55 min</div></div>
+  <div class="connector"><div class="dot"></div><div class="line"></div></div>
+  <div style="flex:1"><div class="card strategy">
+    <div class="card-head">
+      <span class="icon">🎯</span>
+      <div>
+        <div class="card-title">Comms Priority Setting</div>
+        <div class="card-sub">Map · Need · Shift</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <p>The central question of this session is honest and practical: <em>what is the comms team carrying right now, what does the fundraising team actually need, and — given the people and resources we have — what moves?</em></p>
+      <p>We work in three stages. The chalkboard is our shared canvas throughout.</p>
+    </div>
+
+    <div class="mns-grid">
+
+      <div class="mns-card ritual">
+        <div class="mns-title">🌀 Ritual Pitches</div>
+        <div class="mns-dur">5 min — kick-off</div>
+        <div class="mns-body">
+          <p>Each pair from the walk shares their ritual idea in 60 seconds. Ideas go straight onto the chalkboard — they'll feed into the Shift discussion at the close of this session.</p>
+        </div>
+      </div>
+
+      <div class="mns-card map">
+        <div class="mns-title">🗺 Map: What Comms Is Carrying</div>
+        <div class="mns-dur">10 min</div>
+        <div class="mns-body">
+          <p>Comms team gets the chalkboard: everything you're currently doing or tasked with. No filter — just make it visible. Content, campaigns, social, website, events, internal, external. All of it.</p>
+        </div>
+      </div>
+
+      <div class="mns-card need">
+        <div class="mns-title">💚 Need: What Fundraising Requires</div>
+        <div class="mns-dur">10 min</div>
+        <div class="mns-body">
+          <p>Fundraising team's turn. What do you actually need from comms to do your work well in the next six months? What opens doors, builds credibility, or makes conversations easier with funders?</p>
+          <p>Be specific. Be honest about what's missing.</p>
+        </div>
+      </div>
+
+      <div class="mns-card gap">
+        <div class="mns-title">🔍 Gap: What Lines Up, What Doesn't</div>
+        <div class="mns-dur">10 min</div>
+        <div class="mns-body">
+          <p>Together, look at both sides of the chalkboard. Where does current comms work serve fundraising? Where are the gaps — things fundraising needs that comms isn't doing? Where is energy being spent on things that don't serve the shared mission?</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SHIFT card spanning full width -->
+    <div style="padding-left:0; margin-top:12px;">
+      <div class="mns-card shift" style="margin:0">
+        <div class="mns-title">⚡ Shift: Decide Given Real Constraints</div>
+        <div class="mns-dur">20 min — the core decision</div>
+        <div class="mns-body">
+          <p>Given the people, energy, and financial resources we actually have: what changes? Dot-vote on the chalkboard, then name what goes in each quadrant.</p>
+          <div class="shift-quad" style="margin-top:10px">
+            <div class="sq keep">✅ Keep as-is</div>
+            <div class="sq amplify">🔥 Amplify — more focus, more resource</div>
+            <div class="sq simplify">🔄 Simplify or hand off</div>
+            <div class="sq stop">🛑 Stop — free up capacity</div>
+          </div>
+          <p style="margin-top:10px">End with one question: which of the ritual ideas from this morning belong in how comms and fundraising work together going forward?</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tag-row" style="margin-top:14px">
+      <span class="tag to">Strategy</span><span class="tag tg">Fundraising</span>
+      <span class="tag tb">Comms</span><span class="tag ty">Decision</span>
+    </div>
+  </div></div>
+</div>
+
+<!-- 14:30 -->
+<div class="block">
+  <div class="time-col"><div class="time-text">14:30</div><div class="dur">30 min</div></div>
+  <div class="connector"><div class="dot"></div><div class="line"></div></div>
+  <div style="flex:1"><div class="card closing">
+    <div class="card-head">
+      <span class="icon">🌀</span>
+      <div><div class="card-title">Closing Circle</div><div class="card-sub">Harvest · Appreciation · One Commitment Each</div></div>
+    </div>
+    <div class="card-body">
+      <p>Gather in a circle — standing or seated. Three rounds, clockwise, no interrupting.</p>
+    </div>
+    <div class="closing-rounds">
+      <div class="c-round">
+        <div class="c-round-label">Round 1 — Harvest</div>
+        <p><em>"What's the one idea, phrase or moment I'm taking with me from today?"</em> One minute each.</p>
+      </div>
+      <div class="c-round">
+        <div class="c-round-label">Round 2 — Appreciation</div>
+        <p>2–3 minutes for anyone to name something they appreciated in someone else today. Spontaneous, genuine, brief.</p>
+      </div>
+      <div class="c-round">
+        <div class="c-round-label">Round 3 — One Thing</div>
+        <p><em>"Before our next gathering, I will…"</em> One concrete, small commitment each person owns out loud.</p>
+      </div>
+    </div>
+    <div class="card-body" style="margin-top:12px">
+      <p>Close with a toast. A word from Karin. Then the walk home.</p>
+    </div>
+    <div class="tag-row">
+      <span class="tag tp">Reflective</span><span class="tag tg">Connected</span><span class="tag ts">Ritual</span>
+    </div>
+  </div></div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ══ FOOTER ══ -->
+<div class="footer-bar">
+  <h3>What this day is designed to do</h3>
+  <div class="footer-grid">
+    <div class="footer-item">
+      <h4>The thread</h4>
+      <p>Survey delta → walk rituals → comms priorities → closing commitments. Each session builds on the last. The running question: <em>how do we become the BWL the collective already knows we can be?</em></p>
+    </div>
+    <div class="footer-item">
+      <h4>The chalkboard</h4>
+      <p>The chalkboard is the memory of the day. Walk rituals, comms inventory, fundraising needs, shift decisions — all of it lives there. Photograph it before people leave.</p>
+    </div>
+    <div class="footer-item">
+      <h4>Cross-team by design</h4>
+      <p>Karin, Ruben, Madeleine and Natasha bridge multiple teams. The walk pairing and the Map·Need·Shift format are designed to make that overlap a strength, not a complication.</p>
+    </div>
+    <div class="footer-item">
+      <h4>Follow-up within 48h</h4>
+      <p>Send a short recap: the shift decisions (keep/amplify/simplify/stop), the ritual commitments, and the one thing each person owns going forward.</p>
+    </div>
+  </div>
+</div>
+
+</div>
+</body>
+</html>
